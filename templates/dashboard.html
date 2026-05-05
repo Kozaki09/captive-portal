@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Pi Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body {
+    font-family: Arial;
+    background: #111;
+    color: #eee;
+    padding: 20px;
+}
+
+h1 { color: #0f0; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 8px;
+    border-bottom: 1px solid #444;
+    text-align: left;
+}
+
+th { background: #222; }
+
+</style>
+</head>
+
+<body>
+
+<h1>📡 Captive Portal Dashboard</h1>
+
+<p><b>Total Unique Devices:</b> {{ device_count }}</p>
+
+<h2>Recent Activity</h2>
+
+<table>
+<tr>
+<th>Time</th>
+<th>IP</th>
+<th>MAC</th>
+<th>Username</th>
+<th>Action</th>
+</tr>
+
+{% for row in logs %}
+<tr>
+<td>{{ row.timestamp }}</td>
+<td>{{ row.ip }}</td>
+<td>{{ row.mac }}</td>
+<td>{{ row.username }}</td>
+<td>{{ row.action }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</body>
+</html>

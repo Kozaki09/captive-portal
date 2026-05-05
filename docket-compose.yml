@@ -1,0 +1,8 @@
+version: "3.8"
+
+services:
+  portal:
+    build: .
+    container_name: captive_portal
+    network_mode: "host"
+    restart: unless-stopped

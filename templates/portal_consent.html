@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Free WiFi Access</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<!-- For quick preview outside flask. Comment out when deploying -->
+<!-- <link rel="stylesheet" href="../static/style.css">  -->
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="header">
+        <h2>{{ bogus_network.name if bogus_network else "Free WiFi" }}</h2>
+        <p>Secure Network Access</p>
+    </div>
+
+    <form method="POST">
+        <div class="terms">
+           <h3>Terms of Service</h3>
+            <p>By accessing this network, you agree to the following terms and conditions:</p>
+            <ul>
+                <li>This network is provided “as-is” with no guarantees of speed, reliability, or existential meaning.</li>
+                <li>You agree not to use this network for illegal activities, including but not limited to hacking, piracy, or downloading your entire backlog of games at once.</li>
+                <li>You acknowledge that network performance may vary depending on unknown cosmic factors, including but not limited to signal interference, weather, and your luck stat.</li>
+                <li>You consent to basic logging of connection details for educational and diagnostic purposes.</li>
+                <li><b>You acknowledge that failure to read these terms may result in unexpected consequences.</b></li>
+                <li>By continuing, you waive your right to complain about anything that happens after clicking “Accept”.</li>
+                <li>You agree that “free WiFi” does not necessarily imply “safe from mild psychological pranks”.</li>
+                <li>You explicitly grant this network the right to demonstrate classic internet culture artifacts.</li>
+                <li><b>Section 8.1:</b> The network operator reserves the right to deploy multimedia experiences of historical significance.</li>
+                <li><b>Section 8.2:</b> Said experiences may include, but are not limited to, a certain late-20th-century pop song.</li>
+                <li><b>Section 8.3:</b> By accepting, you confirm that you understand the risks associated with not reading the fine print.</li>
+                <li>You agree that if you are currently reading this line, you are already ahead of 95% of users.</li>
+                <li>Any attempt to avoid consequences by disconnecting early will be noted and judged silently.</li>
+                <li>This agreement is governed by the universal law of “you should have read it”.</li>
+            </ul>
+            <p><b>Summary (Non-Legally Binding):</b> Click accept = consequences.</p>
+        </div>
+
+        <div class="consent-text">
+            By clicking the button below, you acknowledge that you have read and agree to the Terms of Service.
+        </div>
+
+        <button type="submit">Accept & Continue</button>
+
+    </form>
+
+    <div class="footer">
+        Network provided by {{ bogus_network.provider if bogus_network else "Campus Access System"}}
+    </div>
+
+</div>
+
+</body>
+</html>
