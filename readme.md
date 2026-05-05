@@ -1,6 +1,7 @@
 # 🧪 Raspberry Pi Captive Portal Lab
 
 ## 📌 Overview
+
 This project simulates a **rogue access point (AP)** with a captive portal for educational infosec purposes.
 
 ### Features
@@ -11,8 +12,6 @@ This project simulates a **rogue access point (AP)** with a captive portal for e
 - DNS Spoofing
 - Payload delivery (local video)
 - Session control (auto-expire)
-
----
 
 ## 🏗️ Architecture
 
@@ -26,9 +25,6 @@ This project simulates a **rogue access point (AP)** with a captive portal for e
     ↓
     Logs / State Storage
 
-
----
-
 ## 🧩 Components
 
 - hostapd → Access Point
@@ -36,8 +32,6 @@ This project simulates a **rogue access point (AP)** with a captive portal for e
 - Flask → Web portal backend
 - systemd → Service management
 - ntpdate / timedatectl → Time sync
-
----
 
 ## 🌐 Network Configuration
 
@@ -55,7 +49,6 @@ This project simulates a **rogue access point (AP)** with a captive portal for e
 ### DHCP Range
     192.168.4.10 – 192.168.4.100
 
-
 ### Gateway
 192.168.4.1
 
@@ -66,8 +59,6 @@ This project simulates a **rogue access point (AP)** with a captive portal for e
     address=/neverssl.com/192.168.4.1
     address=/www.google.com/192.168.4.1
     address=/www.facebook.com/192.168.4.1
-
----
 
 ## 🧠 Captive Portal Flow
 
@@ -84,8 +75,6 @@ This project simulates a **rogue access point (AP)** with a captive portal for e
     Authorized
     ↓
     Redirect → /rickroll
-
----
 
 ## 🔐 Session System
 
@@ -110,38 +99,38 @@ Session Reaper
 - Detects internet on wlan1
 - Syncs system time via NTP
 
-### Logging
+## 📊 Logging
 - #### TXT Log
-    timestamp | IP | MAC | username | action
+    `timestamp | IP | MAC | username | action`
 
 - #### CSV Log
-    timestamp,ip,mac,username,action
+    `timestamp,ip,mac,username,action`
 
 - #### Location
-    /logs/access_log.txt
-    /logs/access_log.csv
+    `/logs/access_log.txt`<br>
+    `/logs/access_log.csv`<br>
 
-### Honeypot Features
+## 🎯 Honeypot Features
 - Counts unique devices (MAC)
 - Logs connection attempts
 - Tracks repeated interactions
 
-### Payload
+## 🎥 Payload
 - Local video served via `/video`
 - Displayed on `/rickroll`
 
-### Deployment
+## 🚀 Deployment
 - #### Start Services
-    sudo systemctl start hostapd
-    sudo systemctl start dnsmasq
+    `sudo systemctl start hostapd` <br>
+    `sudo systemctl start dnsmasq` <br>
 
 - #### Run Flask App
-    sudo python3 app.py
+    `sudo python3 app.py`
 
-### Testing
+## 🧪 Testing
 
 #### 1. Captive Portal Trigger
-- Connect phone
+- Connect phone 
 - Check auto popup
 
 #### 2. Session Expiry
@@ -158,8 +147,8 @@ Session Reaper
 - Visit http://neverssl.com
 - Should redirect to portal
 
+## ⚠️ Limitations 
 
-#### Limitations 
 - HTTPS cannot be intercepted (HSTS)
 - DNS  spoofing only works on HTTP
 - MAC randomization may affect tracking      
